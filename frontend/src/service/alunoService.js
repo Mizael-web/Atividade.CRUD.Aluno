@@ -1,19 +1,34 @@
 import axios from "axios";
 
+// Base URL do seu backend
+const API_URL = "http://localhost:3000"; // ajuste se seu backend estiver em outra porta
 
-const API_URL = import.meta.env.VITE_API_URL
+// Listar todos os alunos
+export const listarTodos = async () => {
+  return await axios.get(`${API_URL}/aluno`);
+};
 
-export const listarTodos = async () =>  axios.get (`${API_URL}/aluno`);
-export const criar = async (aluno) => axios.post (`${API_URL}/aluno`, aluno);
-export const editar = async (matricula) => axios.put (`${API_URL}/aluno/${matricula}`, aluno);
-export const listarPorMatricula = async (matricula) => axios.get (`${API_URL}/aluno/${matricula}`);
-export const excluirPorMatricula = async (matricula) => axios.delete (`${API_URL}/aluno/${matricula}`);
-export const excluirTodos = async () => axios.delete (`${API_URL}/aluno/`);
+// Listar aluno por matrícula
+export const listarPorMatricula = async (matricula) => {
+  return await axios.get(`${API_URL}/aluno/${matricula}`);
+};
 
+// Criar um novo aluno
+export const criar = async (aluno) => {
+  return await axios.post(`${API_URL}/aluno`, aluno);
+};
 
-// router.get("/aluno", AlunoController.listarTodos)
-// router.post("/aluno", AlunoController.criar)
-// router.put("/aluno/:matricula", AlunoController.editar)
-// router.get("/aluno/:matricula", AlunoController.listarPorMatricula)
-// router.delete("/aluno/:matricula", AlunoController.excluirPorMatricula)
-// router.delete("/aluno", AlunoController.excluirTodos)
+// Editar aluno existente
+export const editar = async (matricula, aluno) => {
+  return await axios.put(`${API_URL}/aluno/${matricula}`, aluno);
+};
+
+// Excluir aluno por matrícula
+export const excluirPorMatricula = async (matricula) => {
+  return await axios.delete(`${API_URL}/aluno/${matricula}`);
+};
+
+// Excluir todos os alunos
+export const excluirTodos = async () => {
+  return await axios.delete(`${API_URL}/aluno`);
+};

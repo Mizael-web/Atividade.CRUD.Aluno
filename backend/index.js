@@ -1,29 +1,21 @@
-
-const express = require ("express");
-const dotenv  = require ("dotenv");
-const encomendaRoutes = require('./src/modules/encomenda/routes/encomenda.rout');
-
-// configurando a biblioteca dotenv
+const express = require('express');
+const cors = require('cors');
+const dotenv = require('dotenv');
 dotenv.config();
-
-//
+const app = express();
 const port = process.env.PORTA;
-const app = express();// instanciando um apolicação
+const router = require('./src/models/aluno/routes/alunoRout');
 
-//aplicação use express como json(javascript object notation)
+app.use(cors());
+
+// Aplicação use express como json(javascript object notation)
 app.use(express.json());
+app.use(router)
 
+app.get('/', (req, res)=>{
+    res.send('Hello World');
+})
 
-
-//encomenda/id
-//encomenda
-
-
-// concatenação das rotas com o api
-app.use(encomendaRoutes)
-
-
-  
-app.listen(port, () => {
-  console.log(`Servidor rodando em http://localhost:${port}`);
+app.listen(port, ()=>{
+    console.log(`http://localhost:${port}`);
 })

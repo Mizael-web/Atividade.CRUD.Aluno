@@ -1,17 +1,13 @@
-const { Pool } = require ('pg');
-const dotenv = require ('dotenv');
+const { Pool } = require('pg');
+const dotenv = require('dotenv');
 dotenv.config();
 
-
-// convenção
-const pool = new Pool ({
-  user: process.env.DB_USER,
-  host: process.env.DB_HOST,
-  database: process.env.DB_DATABASE,
-  password: process.env.DB_PASSWORD,
-  port: process.env.DB_PORTA
-
+const pool = new Pool({
+    user: process.env.DB_USER,
+    host: process.env.DB_HOST,
+    database: process.env.DB_NOME,
+    password: process.env.DB_PASSWORD,
+    port: process.env.DB_PORTA
 })
 
-
-module.exports = pool;
+module.exports = { pool };

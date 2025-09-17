@@ -1,43 +1,50 @@
-import React, {useState, useEffect} from "react";
-import {listarTodos} from "../../../service/alunoService";
-import Styles from './ListarAluno.module.css';
+import React, { useState, useEffect } from "react";
+import { listarTodos, excluirPorMatricula } from "../../../service/alunoService"; // 🔹 corrigido 'service' -> 'services'
 
-function ListarAlunos(){
-    const [alunos, setAlunos] = useState([]); // estado para armazenar a lista de alunos
-    const [errorMsg, setErrorMsg] = useState('');
+function ListarAlunos({ onEditar, refresh }) { // 🔹 recebe refresh do App.jsx
+  const [alunos, setAlunos] = useState([]);
+  const [erroMsg, setErroMsg] = useState("");
 
-    //function que é chamada ao carregar um componente, para buscar os alunos
-    async function fetchAlunos() {
-        try {
-            const res = await listarTodos(); // chama o serviço para listar todos os alunos.
-            setAlunos(res.data)
-            setErrorMsg(res.data.msg)
-            console.log(alunos.length)
-        } catch (error) {
-            setErrorMsg(error.response.data.msg)
-        }
+  const carregarAlunos = async () => {
+    try {
+      const res = await listarTodos();
+      setAlunos(res.data);
+    } catch (error) {
+      setErroMsg(error.response?.data?.mensagem || "Erro desconhecido");
     }
+  };
 
-useEffect(()=>{
-    fetchAlunos();// Chama a função para buscar os alunos.
-}, [])// o array vazio garante que a função seja chamada apenas uma vez quando o componente for montado.
+  useEffect(() => {
+    carregarAlunos();
+  }, [refresh]); // 🔹 recarrega sempre que refresh mudar
 
-return(
-    <div>
-        <h2>Lista de Alunos</h2>
-        {errorMsg && <p>{errorMsg}</p>} {/* exibe mensagem de erro se houver*/}
+  const handleExcluir = async (matricula) => {
+    if (!window.confirm("Tem certeza que deseja excluir este aluno?")) return;
+    try {
+      await excluirPorMatricula(matricula);
+      carregarAlunos(); // 🔹 mantém recarregamento após exclusão
+    } catch (error) {
+      setErroMsg(error.response?.data?.mensagem || "Erro ao excluir");
+    }
+  };
 
-        <ul>
-  {alunos && alunos.map((aluno) => (
-    <li key={aluno.matricula}>
-      {aluno.nome} - {aluno.email} - Matrícula: {aluno.matricula}
-    </li>
-  ))}
-</ul>
-
+  return (
+    <div className="card">
+      <h2>Lista de Alunos</h2>
+      {erroMsg && <p className="error">{erroMsg}</p>}
+      <ul className="lista">
+        {alunos.map((aluno) => (
+          <li key={aluno.matricula} className="item">
+            {aluno.nome} - {aluno.email} - Matrícula: {aluno.matricula}
+            <div>
+              <button onClick={() => onEditar(aluno)}>Editar</button>
+              <button onClick={() => handleExcluir(aluno.matricula)}>Excluir</button>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
-
-)
+  );
 }
 
 export default ListarAlunos;
